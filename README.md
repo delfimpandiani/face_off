@@ -1,7 +1,21 @@
-# FACE/OFF - FACIAL RECOGNITION SUITE
+# Face/OFF: A Facial Recognition Suite
 
 This is a local, real-time facial recognition dashboard. The system uses computer vision to detect faces, estimate biometrics (age/gender/emotion), and identify individuals based on a local folder-based database.
 
+```
+face_off/
+├── app.py
+├── requirements.txt
+├── README.md
+├── setup.bat
+├── setup.sh
+├── static/
+│   ├── js/
+│   │   └── script.js
+│   └── face_db/ 
+└── templates/
+    └── index.html
+```
 ---
 
 ## 🛠️ ONE-TIME SETUP
@@ -10,13 +24,15 @@ Before the first run, you must create the virtual environment and install depend
 ### **Windows**
 1. Open **Command Prompt** in this folder.
 2. Run: 
-   ```batch
+   ```
+   batch
    setup.bat
    ```
 ### **Mac / Linux**
 1. Open **Terminal** in this folder.
 2. Run: 
-   ```chmod +x setup.sh
+   ```
+   chmod +x setup.sh
    ./setup.sh
     ```
 
@@ -25,20 +41,22 @@ Before the first run, you must create the virtual environment and install depend
 Always ensure you are in the project folder before running these commands.
 
 ### **Windows**
-   ```venv\Scripts\python app.py
+   ```
+venv\Scripts\python app.py
    ```
 ### **Mac / Linux**
-   ```source venv/bin/activate
+   ```
+   source venv/bin/activate
    python app.py
-    ```
+   ```
 
 ### Access the Dashboard:
-Once the terminal says "Running on https://www.google.com/search?q=http://127.0.0.1:5000", open a browser and go to that address.
+Once the terminal says "Running on http://127.0.0.1:5000", open a browser and go to that address.
 
-## HOW TO ADD INDIVIDUALS TO THE FACIAL DATABASE
+## HOW TO ADD YOURSELF TO THE FACIAL DATABASE
 The system identifies people based on the folders you upload.
 
-1. Prepare Folders: Create a folder named after the person (e.g., Elon_Musk).
+1. Prepare Folders: Create a folder named after the person or some alias (e.g., Elon_Musk).
 2. Add Images: Put 3–5 clear photos of that person inside the folder.
 3. Upload: In the app, click "SYNC BIOMETRICS" and select the folders you created.
 4. Processing: The app will rename the files locally and encode the "Face Points."
@@ -60,16 +78,3 @@ The system identifies people based on the folders you upload.
 
 Developed by D.S. Martinez Pandiani in the context of the Face/Off: Adversarial Drag workshop at the launch of QFIN.
 
-
-face_off/
-├── app.py
-├── requirements.txt
-├── README.md
-├── setup.bat
-├── setup.sh
-├── static/
-│   ├── js/
-│   │   └── script.js
-│   └── face_db/         <-- (Keep this empty)
-└── templates/
-    └── index.html
