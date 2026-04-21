@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biometric Control Center</title>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <style>
+        :root { --neon: #00ffcc; --bg: #0b0e14; --panel: #161b22; --text: #8b949e; --accent: #58a6ff; }
+        body { margin: 0; background: var(--bg); color: var(--neon); font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; }
+        h1 { margin-top: 20px; letter-spacing: 5px; text-shadow: 0 0 10px var(--neon); font-size: 1.5rem; }
+        
+        .main-layout { display: flex; gap: 20px; padding: 20px; width: 95%; justify-content: center; }
+        .panel { width: 320px; background: var(--panel); border: 1px solid #30363d; border-radius: 8px; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        
+        .video-container { position: relative; border: 2px solid var(--neon); border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 0 20px rgba(0, 255, 204, 0.2); }
+        canvas { position: absolute; top: 0; left: 0; }
+
+        .data-card { background: rgba(0, 255, 204, 0.03); border-left: 3px solid var(--neon); margin-bottom: 12px; padding: 12px; border-radius: 0 4px 4px 0; }
+        .label { color: var(--text); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+        .value { font-size: 1.1rem; color: var(--accent); font-weight: bold; }
+
+        #registry { margin-top: 15px; max-height: 300px; overflow-y: auto; scrollbar-width: thin; }
+        .person-entry { background: #0d1117; border: 1px solid #30363d; padding: 8px; margin-bottom: 8px; border-radius: 4px; }
+        .thumb { width: 35px; height: 35px; border-radius: 3px; border: 1px solid var(--neon); margin-right: 4px; object-fit: cover; }
+        
+        button { background: #238636; color: white; border: none; padding: 12px; cursor: pointer; width: 100%; border-radius: 4px; font-weight: bold; margin-top: 10px; }
+        button:hover { background: #2ea043; box-shadow: 0 0 15px rgba(46, 160, 67, 0.4); }
+    </style>
+</head>
+<body>
+    <h1>FACIAL RECOGNITION SYSTEM // ENCRYPTED</h1>
+    <div class="main-layout">
+        
+        <div class="panel">
+            <h3 style="margin:0 0 10px 0; font-size: 0.9rem;">DATABASE ENROLLMENT</h3>
+            <input type="file" id="folderInput" webkitdirectory directory multiple style="font-size: 0.7rem; width: 100%;">
+            <button id="uploadBtn">SYNC BIOMETRICS</button>
+            <div id="loader" style="height:3px; background:#333; margin-top:10px; display:none;"><div id="fill" style="height:100%; background:var(--neon); width:0%;"></div></div>
+            <div id="registry"></div>
+        </div>
+
+        <div class="video-container">
+            <video id="video" width="640" height="480" autoplay muted></video>
+        </div>
+
+        <div class="panel">
+            <h3 style="margin:0 0 10px 0; font-size: 0.9rem;">LIVE TELEMETRY</h3>
+            <div style="margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 4px;">
+                <span style="font-size: 0.7rem; color: var(--text);">SHOW LANDMARKS</span>
+                <input type="checkbox" id="landmarkToggle" checked style="cursor:pointer;">
+            </div>
+            <div class="data-card"><div class="label">Identified Subject</div><div class="value" id="val-name">SCANNING...</div></div>
+            <div class="data-card"><div class="label">Est. Age Group</div><div class="value" id="val-age">-</div></div>
+            <div class="data-card"><div class="label">Gender Binary</div><div class="value" id="val-gender">-</div></div>
+            <div class="data-card"><div class="label">Neural Emotion</div><div class="value" id="val-emotion">-</div></div>
+            <div class="data-card"><div class="label">Neural Confidence</div><div class="value" id="val-conf">0%</div></div>
+        </div>
+        
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
